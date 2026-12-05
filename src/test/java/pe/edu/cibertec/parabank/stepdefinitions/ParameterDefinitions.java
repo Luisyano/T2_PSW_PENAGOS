@@ -10,6 +10,4 @@ public class ParameterDefinitions {
     public Actor actor(String nombre) {
         return OnStage.theActorCalled(nombre);
     }
-
-    // TODO Pregunta 1: agrega un @DataTableType que convierta la tabla del formulario en un Cliente.
 }
