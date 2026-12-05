@@ -21,6 +21,7 @@ public class RegistroStepDefinitions {
 
     private String usuarioGenerado;
 
+    // AQUI ESTA EL CAMBIO: Recibe al actor
     @Given("que {actor} está en la página de registro de ParaBank")
     public void estaEnLaPaginaDeRegistro(Actor actor) {
         actor.wasAbleTo(
@@ -32,7 +33,6 @@ public class RegistroStepDefinitions {
     @When("se registra con los siguientes datos:")
     public void seRegistraConLosSiguientesDatos(DataTable dataTable) {
         Cliente cliente = convertirCliente(dataTable);
-
         if (cliente.usuario() == null || cliente.usuario().isEmpty() || cliente.usuario().equals("(dinamico)")) {
             usuarioGenerado = DatosDePrueba.usuarioAleatorio();
             cliente = new Cliente(cliente.nombre(), cliente.apellido(), cliente.direccion(),
@@ -48,7 +48,6 @@ public class RegistroStepDefinitions {
     @When("intenta registrarse con los siguientes datos:")
     public void intentaRegistrarseConLosSiguientesDatos(DataTable dataTable) {
         Cliente cliente = convertirCliente(dataTable);
-
         if (cliente.usuario() == null || cliente.usuario().isEmpty() || cliente.usuario().equals("(dinamico)")) {
             String usuarioAleatorio = DatosDePrueba.usuarioAleatorio();
             cliente = new Cliente(cliente.nombre(), cliente.apellido(), cliente.direccion(),
@@ -80,21 +79,13 @@ public class RegistroStepDefinitions {
         );
     }
 
-    // Método auxiliar para convertir la tabla vertical a un Cliente
     private Cliente convertirCliente(DataTable dataTable) {
         Map<String, String> datos = dataTable.asMap(String.class, String.class);
         return new Cliente(
-                datos.get("nombre"),
-                datos.get("apellido"),
-                datos.get("direccion"),
-                datos.get("ciudad"),
-                datos.get("estado"),
-                datos.get("codigoPostal"),
-                datos.get("telefono"),
-                datos.get("ssn"),
-                datos.get("usuario"),
-                datos.get("clave"),
-                datos.get("confirmacion")
+                datos.get("nombre"), datos.get("apellido"), datos.get("direccion"),
+                datos.get("ciudad"), datos.get("estado"), datos.get("codigoPostal"),
+                datos.get("telefono"), datos.get("ssn"), datos.get("usuario"),
+                datos.get("clave"), datos.get("confirmacion")
         );
     }
 }
